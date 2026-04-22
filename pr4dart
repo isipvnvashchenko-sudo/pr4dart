@@ -1,0 +1,287 @@
+import 'dart:io';
+import 'dart:math';
+
+class Mug {
+  int volume = 250;
+}
+
+class Person {
+  void drink(Mug mug) {
+    if (mug.volume > 0) {
+      mug.volume -= 50;
+      print('Человек отпил из кружки. Осталось мл: ${mug.volume}');
+    } else {
+      print('Кружка пуста.');
+    }
+  }
+}
+
+class Wardrobe {
+  List<String> items = [];
+
+  void putItem(String item) {
+    items.add(item);
+    print('Вещь "$item" добавлена в шкаф.');
+  }
+
+  void takeItem(String item) {
+    if (items.remove(item)) {
+      print('Вещь "$item" забрали из шкафа.');
+    } else {
+      print('В шкафу нет вещи "$item".');
+    }
+  }
+}
+
+class WeightPlate {
+  double weight;
+  WeightPlate(this.weight);
+}
+
+class Barbell {
+  double maxCapacity;
+  List<WeightPlate> leftSide = [];
+  List<WeightPlate> rightSide = [];
+
+  Barbell(this.maxCapacity);
+
+  double get currentWeight {
+    double total = 0;
+    for (var p in leftSide) total += p.weight;
+    for (var p in rightSide) total += p.weight;
+    return total;
+  }
+
+  void addLeft(WeightPlate plate) {
+    if (currentWeight + plate.weight <= maxCapacity) {
+      leftSide.add(plate);
+      print('Блин ${plate.weight} кг добавлен слева.');
+    } else {
+      print('Превышена максимальная загрузка!');
+    }
+  }
+
+  void addRight(WeightPlate plate) {
+    if (currentWeight + plate.weight <= maxCapacity) {
+      rightSide.add(plate);
+      print('Блин ${plate.weight} кг добавлен справа.');
+    } else {
+      print('Превышена максимальная загрузка!');
+    }
+  }
+}
+
+class CurrencyConverter {
+  double usdToRubRate = 92.5;
+  double eurToRubRate = 100.2;
+
+  double usdToRub(double usd) => usd * usdToRubRate;
+  double rubToUsd(double rub) => rub / usdToRubRate;
+  double eurToRub(double eur) => eur * eurToRubRate;
+  double rubToEur(double rub) => rub / eurToRubRate;
+}
+
+class Garage<T> {
+  List<T> storage = [];
+
+  void add(T item) {
+    storage.add(item);
+    print('Объект $item добавлен в гараж.');
+  }
+}
+
+class MathValue {
+  double value;
+  MathValue(this.value);
+
+  MathValue operator +(MathValue other) => MathValue(value + other.value);
+  MathValue operator -(MathValue other) => MathValue(value - other.value);
+  MathValue operator *(MathValue other) => MathValue(value * other.value);
+  MathValue operator /(MathValue other) => MathValue(value / other.value);
+
+  @override
+  String toString() => value.toString();
+}
+
+enum CarState { stop, drive, turn }
+
+class Car {
+  CarState state = CarState.stop;
+
+  void changeState(CarState newState) {
+    state = newState;
+    print('Состояние автомобиля изменено на: ${state.name}');
+  }
+}
+
+abstract class Shape {
+  double get area;
+}
+
+class Rectangle extends Shape {
+  double width, height;
+  Rectangle(this.width, this.height);
+  @override
+  double get area => width * height;
+}
+
+class Triangle extends Shape {
+  double baseLength, height;
+  Triangle(this.baseLength, this.height);
+  @override
+  double get area => 0.5 * baseLength * height;
+}
+
+class Circle extends Shape {
+  double radius;
+  Circle(this.radius);
+  @override
+  double get area => pi * radius * radius;
+}
+
+class ShapeManager {
+  List<Shape> shapes = [];
+
+  void addShape(Shape shape) {
+    shapes.add(shape);
+  }
+
+  Shape? getShapeWithMaxArea() {
+    if (shapes.isEmpty) return null;
+    Shape maxShape = shapes.first;
+    for (var shape in shapes) {
+      if (shape.area > maxShape.area) {
+        maxShape = shape;
+      }
+    }
+    return maxShape;
+  }
+}
+
+class BaseConverter {
+  String decToHex(int number) => number.toRadixString(16).toUpperCase();
+  String decToOct(int number) => number.toRadixString(8);
+  int hexToDec(String hexStr) => int.parse(hexStr, radix: 16);
+  int octToDec(String octStr) => int.parse(octStr, radix: 8);
+}
+
+abstract class Tableware {
+  String name;
+  Tableware(this.name);
+}
+
+class Fork extends Tableware {
+  Fork() : super('Вилка');
+}
+
+class Plate extends Tableware {
+  Plate() : super('Тарелка');
+}
+
+class Table {
+  List<Tableware> items = [];
+
+  void putOnTable(Tableware item) {
+    items.add(item);
+    print('${item.name} поставлена на стол.');
+  }
+
+  void removeFromTable(Tableware item) {
+    if (items.remove(item)) {
+      print('${item.name} убрана со стола.');
+    }
+  }
+}
+
+void main() {
+  while (true) {
+    print('\n--- МЕНЮ ЗАДАНИЙ ---');
+    print('1. Кружка и Человек');
+    print('2. Шкаф');
+    print('3. Гриф и Блин');
+    print('4. Конвертер валют');
+    print('5. Гараж (Дженерики)');
+    print('6. Перегрузка операций');
+    print('7. Автомобиль (Перечисления)');
+    print('8. Фигуры и Макс Площадь (Задания 8 и 10)');
+    print('9. Системы счисления');
+    print('11. Стол и приборы');
+    print('0. Выход');
+    stdout.write('Выберите пункт: ');
+
+    String? choice = stdin.readLineSync();
+
+    switch (choice) {
+      case '1':
+        var mug = Mug();
+        var person = Person();
+        person.drink(mug);
+        person.drink(mug);
+        break;
+      case '2':
+        var wardrobe = Wardrobe();
+        wardrobe.putItem('Куртка');
+        wardrobe.putItem('Шапка');
+        wardrobe.takeItem('Куртка');
+        break;
+      case '3':
+        var barbell = Barbell(50);
+        barbell.addLeft(WeightPlate(20));
+        barbell.addRight(WeightPlate(20));
+        barbell.addLeft(WeightPlate(15));
+        break;
+      case '4':
+        var converter = CurrencyConverter();
+        print('100 USD в RUB: ${converter.usdToRub(100)}');
+        print('10000 RUB в EUR: ${converter.rubToEur(10000)}');
+        break;
+      case '5':
+        var stringGarage = Garage<String>();
+        stringGarage.add('Велосипед');
+        var carGarage = Garage<Car>();
+        carGarage.add(Car());
+        break;
+      case '6':
+        var num1 = MathValue(10);
+        var num2 = MathValue(5);
+        print('Сложение: ${num1 + num2}');
+        print('Вычитание: ${num1 - num2}');
+        print('Умножение: ${num1 * num2}');
+        print('Деление: ${num1 / num2}');
+        break;
+      case '7':
+        var car = Car();
+        car.changeState(CarState.drive);
+        car.changeState(CarState.turn);
+        car.changeState(CarState.stop);
+        break;
+      case '8':
+        var manager = ShapeManager();
+        manager.addShape(Circle(5));
+        manager.addShape(Rectangle(10, 10));
+        manager.addShape(Triangle(10, 5));
+        var maxShape = manager.getShapeWithMaxArea();
+        print('Максимальная площадь: ${maxShape?.area}');
+        break;
+      case '9':
+        var bc = BaseConverter();
+        print('255 в 16-ричной: ${bc.decToHex(255)}');
+        print('255 в 8-ричной: ${bc.decToOct(255)}');
+        print('FF из 16-ричной в 10-тичную: ${bc.hexToDec('FF')}');
+        break;
+      case '11':
+        var table = Table();
+        var plate = Plate();
+        var fork = Fork();
+        table.putOnTable(plate);
+        table.putOnTable(fork);
+        table.removeFromTable(plate);
+        break;
+      case '0':
+        print('Завершение работы.');
+        return;
+      default:
+        print('Неверный выбор, попробуйте еще раз.');
+    }
+  }
+}
